@@ -27,7 +27,6 @@ describe Animal do
   end
 
   it "speaks correctly for a cat" do
-    animal = Animal.new("Cat", 2, "Cat")
     expect(cat.speak).to eq("Meow!")
   end
 
