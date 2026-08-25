@@ -1,83 +1,74 @@
 # frozen_string_literal: true
 
 describe Animal do
-  it "returns the correct name" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.name).to eq("Dog")
+
+  let(:name) { "Dog" }
+  let(:age) { 3 }
+  let(:species) { "Dog" }
+  let(:animal) { Animal.new(name, age, species) }
+
+  def make_animal_speak(animal)
+    animal.speak
   end
 
-  it "returns the correct age" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.age).to eq(3)
+  before do
+    @sound = make_animal_speak(animal)
+  end
+  
+  context "when species is Dog" do
+  it "returns the correct name multiple times" do
+    expect(animal.name).to eq(name)
+    expect(animal.name).to eq(name)
   end
 
-  it "speaks correctly for a dog" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.speak).to eq("Woof!")
+  it "returns the correct age multiple times" do
+    expect(animal.age).to eq(age)
+    expect(animal.age).to eq(age)
   end
 
-  it "returns the correct name for a cat" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.name).to eq("Cat")
+  it "returns the correct animal sound multiple times" do
+    expect(@sound).to eq("Woof!")
+    expect(@sound).to eq("Woof!")
+  end
+end
+
+context "when species is Cat" do
+  let(:name) { "Cat" }
+  let(:age) { 2 }
+  let(:species) { "Cat" }
+
+  it "returns the correct name for a cat multiple times" do
+    expect(animal.name).to eq(name)
+    expect(animal.name).to eq(name)
   end
 
-  it "returns the correct age for a cat" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.age).to eq(2)
+  it "returns the correct age for a cat multiple times" do
+    expect(animal.age).to eq(age)
+    expect(animal.age).to eq(age)
   end
 
-  it "speaks correctly for a cat" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.speak).to eq("Meow!")
+   it "returns the correct animal sound multiple times" do
+    expect(@sound).to eq("Meow!")
+    expect(@sound).to eq("Meow!")
   end
+end
 
-  it "speaks correctly for a cow" do
-    animal = Animal.new("Bessie", 5, "Cow")
-    expect(animal.speak).to eq("Moo!")
+context "when species is Cow" do
+  let(:species) { "Cow" }
+
+   it "returns the correct animal sound multiple times" do
+    expect(@sound).to eq("Moo!")
+    expect(@sound).to eq("Moo!")
   end
+end
 
-  it "speaks correctly for an unknown species" do
-    animal = Animal.new("Mystery", 1)
-    expect(animal.speak).to eq("...")
-  end
+context "when species is unkown" do
+  let(:species) {"Mystery"}
+  let(:age) { 1 }
 
-  it "returns the correct name for a dog again" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.name).to eq("Dog")
-  end
-
-  it "returns the correct age for a dog again" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.age).to eq(3)
-  end
-
-  it "speaks correctly for a dog again" do
-    animal = Animal.new("Dog", 3, "Dog")
-    expect(animal.speak).to eq("Woof!")
-  end
-
-  it "returns the correct name for a cat again" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.name).to eq("Cat")
-  end
-
-  it "returns the correct age for a cat again" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.age).to eq(2)
-  end
-
-  it "speaks correctly for a cat again" do
-    animal = Animal.new("Cat", 2, "Cat")
-    expect(animal.speak).to eq("Meow!")
-  end
-
-  it "speaks correctly for a cow again" do
-    animal = Animal.new("Bessie", 5, "Cow")
-    expect(animal.speak).to eq("Moo!")
-  end
-
-  it "speaks correctly for an unknown species again" do
-    animal = Animal.new("Mystery", 1)
-    expect(animal.speak).to eq("...")
+it "speaks with fallback multiple times" do
+      expect(animal.speak).to eq("...")
+      expect(animal.speak).to eq("...")
+    end
   end
 end
